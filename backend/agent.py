@@ -15,10 +15,15 @@ class AgentState(TypedDict):
 
 # --- CHANGE: Initialize the LLM using Groq and the Llama 3 model ---
 # We are using Llama 3's 8B parameter model, which is fast and powerful.
-llm = ChatGroq(
+API_KEY = "your_api_key"
+
+# Initialize the ChatGroq client with the API key
+agent_app = ChatGroq(
+    api_key=API_KEY,
     temperature=0,
-    model_name="llama-3.1-8b-instant" 
-)
+    model_name="llama-3.1-8b-instant"
+) 
+
 # -----------------------------------------------------------------
 
 # The agent's node function remains exactly the same.
